@@ -2,16 +2,20 @@
 variable "token" {
   type        = string
   description = "OAuth-token; https://cloud.yandex.ru/docs/iam/concepts/authorization/oauth-token"
+  default = ""
+  
 }
 
 variable "cloud_id" {
   type        = string
   description = "https://cloud.yandex.ru/docs/resource-manager/operations/cloud/get-id"
+  default = ""
 }
 
 variable "folder_id" {
   type        = string
   description = "https://cloud.yandex.ru/docs/resource-manager/operations/folder/get-id"
+  default = ""
 }
 
 variable "default_zone" {
@@ -29,4 +33,33 @@ variable "vpc_name" {
   type        = string
   default     = "develop"
   description = "VPC network&subnet name"
+}
+
+variable "vms_metadata" {
+  type = map(object({
+    serial-port-enable = number
+    ssh-keys = string
+  }))
+  default = {
+    default = {
+        serial-port-enable = 1
+        ssh-keys           = "~/.ssh/id_rsa.pub"
+    }
+  }
+}
+
+variable "each_vm" {
+  type = list(object({ 
+    vm_name = string,
+    cpu = number, 
+    ram = number, 
+    core_fraction = number,
+    disk_volume = number 
+    })
+  )
+}
+
+variable "env_name" {
+  type    = string
+  default = "develop"
 }
